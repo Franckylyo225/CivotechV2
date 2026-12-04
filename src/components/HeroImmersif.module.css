@@ -557,6 +557,126 @@
   }
 }
 
+/* ---------- Fenêtres basses ---------- */
+
+/*
+  Le bloc de texte est ancré au bas de la scène : sa pile grandit vers le haut.
+  Sur une fenêtre basse — un portable en paysage, 1440 × 700 — un titre de
+  quatre lignes la faisait passer sous l'en-tête, qui survole le héros ; le
+  mot-clé « Transport routier · Abidjan & sous-région » finissait derrière le
+  logo. C'est la hauteur qui manque, pas la largeur : ces paliers-ci portent
+  donc sur `max-height`.
+
+  Le calcul : la scène fait au moins 700 px, son sommet se trouve 145 px
+  au-dessus du bas de l'en-tête, et `bottom` réserve le pied et ses onglets.
+  Il reste environ 415 px pour le mot-clé, le titre, le chapô et les boutons —
+  d'où un titre ramené à 46 px, qui tient en trois lignes sur 800 px de large.
+
+  Au-dessous de 960 px, les règles mobiles s'en chargent déjà : ces paliers ne
+  s'y appliquent pas, sans quoi un téléphone en paysage hériterait d'un titre
+  de 46 px là où il lui en faut 38.
+*/
+@media (max-height: 860px) and (min-width: 961px) {
+  .contenu {
+    bottom: 120px;
+    max-width: 760px;
+  }
+
+  .titres {
+    margin-top: 18px;
+  }
+
+  .titre {
+    font-size: 58px;
+  }
+
+  .actions {
+    margin-top: 24px;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 961px) {
+  .badge {
+    padding: 6px 14px 6px 9px;
+    font-size: 12.5px;
+  }
+
+  .contenu {
+    bottom: 108px;
+    max-width: 800px;
+  }
+
+  .titres {
+    margin-top: 14px;
+  }
+
+  .titre {
+    font-size: 46px;
+    margin-bottom: 14px;
+  }
+
+  .chapo {
+    max-width: 620px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .actions {
+    margin-top: 20px;
+  }
+}
+
+/*
+  Très basse — un téléphone tenu en paysage, ou une fenêtre réduite en hauteur.
+  Ici la scène elle-même doit céder : son plancher de 700 px (620 en mobile)
+  dépassait la fenêtre, et le bloc de texte, calé sur le bas de la scène,
+  partait sous l'en-tête. Ce palier vaut à toutes les largeurs.
+*/
+@media (max-height: 640px) {
+  .scene {
+    height: max(420px, calc(100vh - 24px));
+    min-height: 0;
+  }
+
+  .contenu {
+    bottom: 92px;
+  }
+
+  .titres {
+    margin-top: 10px;
+  }
+
+  .titre {
+    font-size: 34px;
+    margin-bottom: 10px;
+  }
+
+  .chapo {
+    max-width: 560px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .actions {
+    margin-top: 16px;
+  }
+
+  .pied {
+    bottom: 24px;
+  }
+}
+
+/* Plus bas encore, le chapô ne tient plus : le titre et les boutons priment. */
+@media (max-height: 520px) {
+  .chapo {
+    display: none;
+  }
+
+  .titre {
+    font-size: 30px;
+  }
+}
+
 /* ---------- Mouvement réduit ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -577,6 +697,50 @@
 
   .jauge {
     width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Verre et soulèvement                                              */
+/* ---------------------------------------------------------------- */
+
+/*
+  Ces deux classes vivaient dans `globals.css` sous les noms `.verre` et
+  `.souleve`. Personne d'autre que le héros ne s'en servait, et elles ont été
+  supprimées par erreur lors d'un nettoyage : le JSX les citait en clair, pas
+  via `styles`, donc rien ne signalait qu'elles étaient devenues orphelines.
+  Elles sont désormais locales au module, comme les `@keyframes` plus bas.
+*/
+/*
+  Verre sombre, et non clair : le voile du héros ne couvre que la gauche, là où
+  vit le titre. Les deux panneaux de droite — la carte du point lumineux, la
+  carte de la scène suivante — se posent sur la photo en plein soleil. Avec le
+  blanc à 12 % d'origine, leur texte blanc tombait entre 1,8 et 3,5:1 : mesuré
+  sur les pixels composités, pas estimé. Un fond foncé les tient au-dessus du
+  seuil quelle que soit la photo qui défile dessous.
+*/
+.verre {
+  background: rgba(10, 24, 30, 0.62);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.souleve {
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.45s;
+}
+
+.souleve:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(14, 28, 34, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .souleve:hover {
+    transform: none;
+    box-shadow: none;
   }
 }
 

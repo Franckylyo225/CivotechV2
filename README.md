@@ -333,13 +333,22 @@ Quatre points qui ne se devinent pas à la lecture :
   devant, rendant ses premiers pixels inatteignables.
 - **La taille du titre et la largeur de la colonne forment un couple.** C'est
   leur rapport qui fixe le nombre de caractères par ligne, et non la taille
-  seule. Réglage actuel : `clamp(36px, 4.2vw, 60px)` dans une colonne de
-  820 px, soit 18 caractères par ligne et trois lignes, identiques de 1280 à
-  2560 px. Le plafond de 60 px n'est pas arbitraire : à 64, la phrase la plus
-  longue bascule sur une quatrième ligne. Auparavant — 76 px dans 720 px — le
-  titre tombait à 14 caractères par ligne et occupait 40 % du héros.
+  seule. Réglage de référence : 72 px dans une colonne de 700 px.
   **Élargir la colonne pousse le texte vers la zone claire du voile** : toute
   retouche de l'un des deux demande de remesurer les contrastes.
+- **Les paliers du héros portent sur la hauteur, pas sur la largeur.** Le bloc
+  de texte est ancré au bas de la scène : sa pile grandit vers le haut, et
+  c'est la hauteur de fenêtre qui décide s'il passe sous l'en-tête. Un portable
+  en paysage — 1440 × 700, courant sur un écran Retina — y envoyait le mot-clé
+  derrière le logo. Quatre paliers `max-height` resserrent la typographie :
+  58 px sous 860, 46 px sous 760, 34 px sous 640 (où la scène perd aussi son
+  plancher de 700 px), 30 px sans chapô sous 520. Les paliers de largeur,
+  eux, restent ceux du mobile (46 px sous 960, 38 px sous 520).
+- **Le verre des panneaux est sombre, et c'est une mesure.** Le voile ne couvre
+  que la gauche du héros ; la carte du point lumineux et la carte de la scène
+  suivante se posent sur la photo en plein soleil. Avec un verre blanc à 12 %,
+  leurs textes tombaient entre 1,8 et 3,5:1. En `rgba(10, 24, 30, 0.62)`, le
+  pire relevé passe à 6,0:1, quelle que soit la photo qui défile dessous.
 - **`--entete-h` est un contrat.** Le diaporama remonte sous l'en-tête d'exactement
   cette hauteur, et l'en-tête s'y cale par un `min-height`. Si l'on change la
   marge intérieure de l'en-tête, il faut corriger le jeton dans `globals.css`,
@@ -494,6 +503,16 @@ Deux garde-fous :
 `main` porte `overflow-x: clip` : les apparitions latérales partent hors cadre et
 feraient sinon apparaître une barre de défilement horizontale le temps de
 l'animation.
+
+**Deuxième piège, de la même famille.** Une classe globale citée en clair dans
+le JSX — `className={`verre ${styles.carte}`}` — n'est reliée à `globals.css`
+par rien que TypeScript sache vérifier. Supprimer la règle ne casse ni la
+compilation ni le rendu : le site s'affiche, sans l'effet. C'est ainsi que
+`.verre` et `.souleve`, jugées mortes, ont disparu alors que le héros s'en
+servait cinq fois — les panneaux ont perdu leur fond pendant plusieurs jours.
+Les deux classes vivent désormais dans `HeroImmersif.module.css`. Avant de
+retirer une règle de `globals.css`, chercher son nom dans `src/**/*.tsx`, pas
+seulement `styles.leNom`.
 
 **Un piège à connaître avant de déplacer une animation.** Un module CSS renomme
 localement les `@keyframes` qu'il utilise : écrire `animation: monte` dans

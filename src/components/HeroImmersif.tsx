@@ -129,7 +129,7 @@ export function HeroImmersif({ locale, dict }: { locale: Locale; dict: Dictionar
         <span className={styles.voileBas} aria-hidden="true" />
 
         {/* ---- Carte du point lumineux ---- */}
-        <aside className={`verre ${styles.cartePoint}`} aria-live="polite">
+        <aside className={`${styles.verre} ${styles.cartePoint}`} aria-live="polite">
           <div className={styles.cartePointTete}>
             <span>{pointActif.cle}</span>
             <span>
@@ -145,7 +145,7 @@ export function HeroImmersif({ locale, dict }: { locale: Locale; dict: Dictionar
 
         {/* ---- Titre ---- */}
         <div className={styles.contenu}>
-          <p className={`verre ${styles.badge}`}>
+          <p className={`${styles.verre} ${styles.badge}`}>
             <span className={styles.badgePoint} aria-hidden="true" />
             {h.badge}
           </p>
@@ -185,7 +185,7 @@ export function HeroImmersif({ locale, dict }: { locale: Locale; dict: Dictionar
               titre={h.videoTitre}
               fermer={h.videoFermer}
               attente={h.videoAttente}
-              className={`verre ${styles.boutonVerre}`}
+              className={`${styles.verre} ${styles.boutonVerre}`}
               onEtat={setVideoOuverte}
             />
           </div>
@@ -194,7 +194,7 @@ export function HeroImmersif({ locale, dict }: { locale: Locale; dict: Dictionar
         {/* ---- Carte « suivant » ---- */}
         <button
           type="button"
-          className={`verre souleve ${styles.carteSuivante}`}
+          className={`${styles.verre} ${styles.souleve} ${styles.carteSuivante}`}
           onClick={() => aller(actif + 1)}
         >
           <Image
@@ -244,7 +244,7 @@ export function HeroImmersif({ locale, dict }: { locale: Locale; dict: Dictionar
 
           <button
             type="button"
-            className={`verre ${styles.bascule}`}
+            className={`${styles.verre} ${styles.bascule}`}
             aria-label={arrete ? h.reprendre : h.pause}
             aria-pressed={arrete}
             onClick={() => setArrete((v) => !v)}
