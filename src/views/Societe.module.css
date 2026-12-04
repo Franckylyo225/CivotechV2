@@ -1,0 +1,95 @@
+/*
+  Mosaïque « L'humain au centre ».
+
+  Trois photographies : le chauffeur en portrait à gauche, qui tient toute la
+  hauteur, et deux vignettes empilées à droite, décalées vers le bas. Le décalage
+  est posé sur la colonne et non sur les photos, pour que les deux vignettes
+  restent alignées entre elles.
+*/
+.mosaique {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.photoColonne {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 44px;
+}
+
+/* `Photo` pose déjà `position`, `overflow` et le fond : il ne reste que l'arrondi. */
+.photo {
+  border-radius: var(--rayon-carte);
+}
+
+/* 2:3, la forme du recadrage. La colonne de droite fait la même hauteur,
+   décalage compris : 2 × h + 16 px de gouttière + 44 px de décalage. */
+.photoHaute {
+  aspect-ratio: 2 / 3;
+}
+
+/* Le gabarit de la section est une grille `auto-fit` de colonnes de 440 px :
+   elle retombe sur une seule colonne quand le conteneur passe sous 944 px,
+   soit 1008 px de fenêtre (gouttières de 32 px comprises). La mosaïque prend
+   alors toute la largeur et le décalage n'a plus de sens. */
+@media (max-width: 1008px) {
+  .photoColonne {
+    margin-top: 0;
+  }
+
+  .photoHaute {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* Sur un téléphone, deux colonnes rendraient les vignettes de droite trop
+   petites : les trois photos se suivent, chacune en paysage large. */
+@media (max-width: 480px) {
+  .mosaique {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Sur deux colonnes, la hauteur des deux vignettes vient du `1fr` découpant
+     la rangée que la photo en portrait a fixée. En colonne unique cette rangée
+     n'existe plus : sans rapport d'image propre, les `1fr` tomberaient à zéro
+     et les deux photos disparaîtraient. */
+  .photoColonne {
+    grid-template-rows: auto auto;
+  }
+
+  .photoColonne > * {
+    aspect-ratio: 4 / 3;
+  }
+
+  .photoHaute {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/*
+  Case du logo d'entité.
+
+  Hauteur fixe, largeur libre : les trois logos vont de 1,8:1 à 2,8:1, et
+  `object-fit: contain` les y loge sans les déformer. Les `width`/`height`
+  passés à `next/image` ne servent qu'à lui donner le rapport d'origine ; les
+  deux dimensions d'affichage sont réécrites ici.
+*/
+/*
+  La case garde une hauteur commune aux trois cartes — sans quoi les titres ne
+  seraient pas alignés d'une carte à l'autre — et chaque logo y prend la sienne,
+  posée en ligne (voir `logosEntites`).
+*/
+.logoEntite {
+  display: flex;
+  align-items: center;
+  height: 64px;
+}
+
+.logoEntite img {
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}

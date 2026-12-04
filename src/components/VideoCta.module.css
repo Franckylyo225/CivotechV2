@@ -1,0 +1,120 @@
+/*
+  Pastille de lecture dans le bouton, pour que le libellé se lise au premier
+  coup d'œil comme une vidéo et non comme un lien ordinaire.
+
+  Couleurs posées en dur, et non reprises de `currentColor` : la pastille et
+  son triangle s'opposent, donc l'une ne peut pas se déduire de l'autre. Le
+  bouton vit sur le héros sombre ; sur un fond clair il faudrait les inverser.
+*/
+.pastille {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--blanc);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.pastille svg {
+  stroke: none;
+  fill: var(--petrole-700);
+  /* Un triangle paraît décentré quand il est centré géométriquement. */
+  margin-left: 2px;
+}
+
+/* ---------- Fenêtre de lecture ---------- */
+
+.fond {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(8, 26, 34, 0.86);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 48px);
+  animation: apparait 220ms ease both;
+}
+
+@keyframes apparait {
+  from {
+    opacity: 0;
+  }
+}
+
+.cadre {
+  position: relative;
+  width: min(1100px, 100%);
+}
+
+.croix {
+  position: absolute;
+  top: -52px;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--blanc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.croix:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.lecteur {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--rayon-grand);
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.lecteur iframe,
+.lecteur video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Sur un écran bas, la croix n'a pas la place de se poser au-dessus. */
+@media (max-height: 560px) {
+  .croix {
+    top: 8px;
+    right: 8px;
+    background: rgba(8, 26, 34, 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fond {
+    animation: none;
+  }
+}
+
+/* Panneau d'attente, tant que l'adresse de la vidéo n'est pas renseignée. */
+.attente {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px;
+  color: var(--sauge-200);
+  font-size: 18px;
+  background: linear-gradient(140deg, var(--petrole-700), var(--encre));
+}

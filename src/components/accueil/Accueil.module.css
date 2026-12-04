@@ -1,0 +1,880 @@
+/*
+  Sections de la page d'accueil, d'après `docs/maquette-home/`.
+
+  Un seul module pour les huit blocs : ils partagent les mêmes pastilles, les
+  mêmes cartes de verre et les mêmes grilles, et les séparer en huit fichiers
+  aurait multiplié ces définitions. Les valeurs (rayons, couleurs, tailles)
+  viennent des variables du projet ; la maquette sert de référence visuelle.
+*/
+
+/* ---------------------------------------------------------------- */
+/* 2 · Chiffres clés                                                 */
+/* ---------------------------------------------------------------- */
+
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+
+.chiffre {
+  padding: 8px 28px;
+  border-left: 2px solid var(--sauge-200);
+}
+
+/* La menthe sur le premier seul : elle ouvre la série, les suivants la
+   prolongent dans un ton plus doux. */
+.chiffre:first-child {
+  border-left-color: var(--sauge-400);
+}
+
+.chiffreN {
+  font-size: clamp(38px, 4vw, 52px);
+  color: var(--petrole-700);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  display: block;
+}
+
+.chiffreL {
+  color: var(--gris-600);
+  font-size: 15px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* ---------------------------------------------------------------- */
+/* 3 · Qui sommes-nous                                               */
+/* ---------------------------------------------------------------- */
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px;
+  /*
+    `stretch` et non `center` : la photo prend exactement la hauteur de la
+    colonne de texte, quelle que soit la longueur de celle-ci. Une hauteur
+    fixe laissait un vide de part et d'autre, et il fallait la reprendre à
+    chaque retouche du discours ou des trois promesses.
+  */
+  align-items: stretch;
+}
+
+.splitPhoto {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  /* Plancher pour le cas où le texte serait très court. */
+  min-height: 480px;
+}
+
+.splitPhoto img {
+  object-fit: cover;
+  /* La photo est large (1,65) et le cadre presque carré : c'est la largeur qui
+     se rogne, pas la hauteur. Le tracteur est au centre, le cadrage centré le
+     garde entier à toutes les tailles. */
+  object-position: 50% 50%;
+}
+
+/* Carte de verre posée en bas de la photo. */
+.carteVerre {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  color: var(--blanc);
+  /*
+    0,42 laissait le mot-dièse en menthe à 3,1:1 : la carte s'est déplacée sur
+    le béton ensoleillé en même temps que la photo a grandi. 0,78 le ramène
+    au-dessus de 4,5:1 sans faire perdre au panneau son effet de verre.
+  */
+  background: rgba(14, 28, 34, 0.78);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.carteVerreTitre {
+  font-size: 18px;
+  color: var(--sauge-400);
+  display: block;
+}
+
+/* Les trois points numérotés. */
+.pointsListe {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pointCarte {
+  display: flex;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--blanc);
+  border-radius: 18px;
+  transition:
+    transform 0.45s var(--sortie),
+    box-shadow 0.45s;
+}
+
+.pointCarte:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(14, 28, 34, 0.16);
+}
+
+.pointNum {
+  color: var(--petrole-500);
+  flex: none;
+}
+
+/* ---------------------------------------------------------------- */
+/* 4 · Explorateur de services                                       */
+/* ---------------------------------------------------------------- */
+
+.servicesSection {
+  background: var(--encre);
+  color: var(--blanc);
+  padding-block: 96px;
+  margin-top: 32px;
+}
+
+.servicesTete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 44px;
+}
+
+.servicesCompteur {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+}
+
+.servicesGrille {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.servicesListe {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.servicesLigne {
+  text-align: left;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border-radius: 18px;
+  padding: 20px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: var(--blanc);
+  transition:
+    background 0.35s,
+    border-color 0.35s;
+}
+
+.servicesLigne:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.servicesLigne[aria-selected='true'] {
+  background: rgba(149, 209, 197, 0.14);
+  border-color: var(--sauge-400);
+}
+
+.servicesEntete {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+}
+
+.servicesNum {
+  font-size: 14px;
+  color: var(--sauge-400);
+  flex: none;
+}
+
+.servicesNom {
+  font-size: 22px;
+}
+
+.servicesTexte {
+  display: block;
+  margin: 8px 0 0 38px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+  animation: monte 0.6s var(--sortie) both;
+}
+
+.servicesCadre {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  min-height: 520px;
+  background: var(--petrole-700);
+}
+
+.servicesPhoto {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.servicesPhoto[data-actif] {
+  opacity: 1;
+}
+
+.servicesPhoto img {
+  object-fit: cover;
+}
+
+.servicesEtiquette {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 16px 16px 22px;
+  border-radius: 18px;
+  /*
+    0,40 dans la maquette. Mesuré sur les pixels composités, le rang en menthe
+    y tombait à 2,0:1 et le nom du secteur à 3,2:1 : la citerne blanche et le
+    ciel passent sous l'étiquette. À 0,82 le verre reste du verre — flou,
+    liseré clair, la photo devinée dessous — et le texte repasse au-dessus de
+    4,5:1 sur les cinq photos.
+  */
+  background: rgba(14, 28, 34, 0.82);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.servicesEtiquetteRang {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--sauge-400);
+  font-weight: 600;
+  display: block;
+}
+
+.servicesEtiquetteNom {
+  font-size: 22px;
+  margin-top: 2px;
+  display: block;
+}
+
+/* `hidden` ne masque rien tant qu'une règle pose un `display` : l'attribut
+   s'appuie sur la feuille du navigateur, que la classe surclasse. Sans cette
+   ligne, les cinq étiquettes se superposent dans le coin de la photo. */
+.servicesEtiquette[hidden] {
+  display: none;
+}
+
+.servicesDevis {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--blanc);
+  color: var(--encre);
+  font-weight: 600;
+  font-size: 14.5px;
+  white-space: nowrap;
+  flex: none;
+}
+
+/* ---------------------------------------------------------------- */
+/* 5 · Méthodologie                                                  */
+/* ---------------------------------------------------------------- */
+
+.methodeGrille {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.methodeCarte {
+  background: var(--blanc);
+  border-radius: 22px;
+  padding: 28px 24px 32px;
+  transition:
+    transform 0.45s var(--sortie),
+    box-shadow 0.45s;
+}
+
+.methodeCarte:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(14, 28, 34, 0.16);
+}
+
+/* La dernière carte en pétrole : elle ferme la série sur la qualité. */
+.methodeCarte:last-child {
+  background: var(--petrole-700);
+  color: var(--blanc);
+}
+
+.methodeNum {
+  font-size: 44px;
+  font-variation-settings: 'wdth' 112;
+  color: var(--sauge-200);
+  line-height: 1;
+  display: block;
+}
+
+.methodeCarte:last-child .methodeNum {
+  color: var(--sauge-400);
+}
+
+.methodeTitre {
+  font-size: 20px;
+  margin: 30px 0 8px;
+  display: block;
+}
+
+.methodeTexte {
+  color: var(--gris-600);
+  font-size: 15px;
+  line-height: 1.55;
+  display: block;
+}
+
+.methodeCarte:last-child .methodeTexte {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ---------------------------------------------------------------- */
+/* 6 · Partenaires                                                   */
+/* ---------------------------------------------------------------- */
+
+.partenaires {
+  padding-block: 40px 88px;
+  overflow: hidden;
+}
+
+.partenairesTete {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 36px;
+}
+
+.partenairesLead {
+  margin: 14px 0 0;
+  max-width: 620px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--gris-600);
+}
+
+/* Bandeau défilant : la liste est dupliquée, et la piste se décale d'une
+   moitié exactement — à l'instant où elle revient à zéro, le second jeu occupe
+   la place du premier et la couture est invisible. */
+.rubanLogos {
+  overflow: hidden;
+}
+
+.rubanLogosPiste {
+  display: flex;
+  width: max-content;
+  animation: ruban-sans-fin 40s linear infinite;
+}
+
+.rubanLogos:hover .rubanLogosPiste,
+.rubanLogos:focus-within .rubanLogosPiste {
+  animation-play-state: paused;
+}
+
+.logoCase {
+  position: relative;
+  width: 168px;
+  height: 72px;
+  margin: 0 18px;
+  flex: none;
+  filter: grayscale(1);
+  opacity: 0.68;
+  /*
+    La moitié des logos fournis est en PNG à fond blanc opaque, et sur le gris
+    de la page chacun apparaissait dans sa boîte. Le mode « multiply » laisse
+    passer le fond là où le logo est clair : les boîtes blanches disparaissent
+    sans toucher aux fichiers. Celles qui restent — un fond bleu, un fond noir —
+    appartiennent à la marque elle-même.
+  */
+  mix-blend-mode: multiply;
+  transition:
+    filter 0.4s,
+    opacity 0.4s;
+}
+
+.logoCase:hover {
+  filter: none;
+  opacity: 1;
+}
+
+.logoCase img {
+  object-fit: contain;
+}
+
+.logoTexte {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--petrole-700);
+  padding: 0 8px;
+}
+
+/* ---------------------------------------------------------------- */
+/* 7 · Témoignages                                                   */
+/* ---------------------------------------------------------------- */
+
+.temoinBloc {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--petrole-700);
+  color: var(--blanc);
+  min-height: 520px;
+}
+
+.temoinPhoto {
+  position: relative;
+  min-height: 360px;
+}
+
+.temoinImage {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.temoinImage[data-actif] {
+  opacity: 1;
+}
+
+.temoinImage img {
+  object-fit: cover;
+}
+
+.temoinSecteur {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(14, 28, 34, 0.45);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.temoinSecteurLabel {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  color: var(--sauge-400);
+  display: block;
+}
+
+.temoinSecteurNom {
+  font-size: 18px;
+  margin-top: 2px;
+  display: block;
+}
+
+.temoinCorps {
+  padding: 52px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.temoinTete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.temoinCompteur {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Les citations se superposent dans la même case : le bloc prend la hauteur de
+   la plus longue et ne saute pas d'un témoignage à l'autre. */
+.temoinPile {
+  display: grid;
+  flex: 1;
+  align-content: center;
+}
+
+.temoinItem {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.temoinItem[data-actif] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.temoinCitation {
+  margin: 24px 0 0;
+  font-size: clamp(24px, 2.4vw, 36px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+/* Un emplacement en attente de verbatim : affiché en retrait, pour qu'on ne le
+   prenne jamais pour un avis client. */
+.temoinCitation[data-attente] {
+  color: rgba(255, 255, 255, 0.45);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.temoinSignature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.temoinInitiales {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--sauge-400);
+  color: var(--encre);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  flex: none;
+}
+
+.temoinNom {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.temoinNom b {
+  font-size: 17px;
+}
+
+.temoinSociete {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.temoinCommandes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.temoinFleche {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: var(--blanc);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+
+.temoinFleche:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.temoinFlecheClaire {
+  composes: temoinFleche;
+  border: 0;
+  background: var(--blanc);
+  color: var(--encre);
+}
+
+.temoinFlecheClaire:hover {
+  background: var(--sauge-200);
+}
+
+.temoinPoints {
+  display: flex;
+  gap: 8px;
+  margin-left: 12px;
+}
+
+.temoinPoint {
+  height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.temoinPoint > span {
+  display: block;
+  height: 4px;
+  width: 18px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  transition: all 0.4s;
+}
+
+.temoinPoint[aria-current] > span {
+  width: 44px;
+  background: var(--sauge-400);
+}
+
+/* ---------------------------------------------------------------- */
+/* 8 · Bandeau QHSE                                                  */
+/* ---------------------------------------------------------------- */
+
+.qhse {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  color: var(--blanc);
+  padding: 96px 48px;
+  background: var(--encre);
+  isolation: isolate;
+}
+
+.qhsePhoto {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.qhsePhoto img {
+  object-fit: cover;
+  /*
+    45 % dans la maquette. Mesurée sur les pixels composités, la photo du
+    bitume y laissait le chapô sous 4,5:1 ; 34 % tient le même effet de
+    matière et porte le texte. Le voile ci-dessous fait le reste.
+  */
+  opacity: 0.34;
+}
+
+.qhseVoile {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    100deg,
+    rgba(8, 26, 34, 0.72) 0%,
+    rgba(8, 26, 34, 0.5) 55%,
+    rgba(8, 26, 34, 0.3) 100%
+  );
+}
+
+.qhseCorps {
+  position: relative;
+  max-width: 1184px;
+  margin: 0 auto;
+}
+
+.qhseTitre {
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  margin: 14px 0 16px;
+  max-width: 760px;
+}
+
+.qhseLead {
+  font-size: 17px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 620px;
+  margin: 0 0 48px;
+}
+
+.qhseGrille {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.qhseCarte {
+  border-radius: 20px;
+  padding: 22px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.qhseCarteTitre {
+  font-size: 20px;
+  display: block;
+}
+
+.qhseCarteTexte {
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.84);
+  margin-top: 6px;
+  display: block;
+}
+
+/* ---------------------------------------------------------------- */
+/* Adaptations                                                       */
+/* ---------------------------------------------------------------- */
+
+@media (max-width: 1080px) {
+  .chiffres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 0;
+  }
+
+  .methodeGrille,
+  .qhseGrille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .temoinCorps {
+    padding: 40px 32px;
+  }
+}
+
+@media (max-width: 960px) {
+  .split,
+  .servicesGrille,
+  .temoinBloc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .servicesTete {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .splitPhoto {
+    height: 380px;
+    min-height: 0;
+  }
+
+  .servicesCadre {
+    min-height: 360px;
+  }
+
+  .servicesSection {
+    padding-block: 72px;
+  }
+
+  .partenaires {
+    padding-block: 24px 64px;
+  }
+
+  .qhse {
+    padding: 64px 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .chiffres {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .methodeGrille,
+  .qhseGrille {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .temoinCorps {
+    padding: 32px 22px;
+  }
+
+  .temoinPoints {
+    margin-left: 0;
+  }
+}
+
+/* Le bandeau est le seul mouvement perpétuel de la page : il s'arrête net
+   quand le visiteur a demandé moins d'animation. */
+@media (prefers-reduced-motion: reduce) {
+  .rubanLogosPiste {
+    animation: none;
+  }
+
+  .servicesTexte {
+    animation: none;
+  }
+
+  .servicesPhoto,
+  .temoinImage,
+  .temoinItem {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Animations                                                        */
+/* ---------------------------------------------------------------- */
+
+/*
+  Les `@keyframes` sont déclarées ici, et non dans `globals.css`.
+
+  Un module CSS renomme localement les animations qu'il utilise :
+  `animation: monte` devient `animation: Accueil-module__xxx__monte`. Si la
+  règle `@keyframes` vit dans la feuille globale, ce nom ne correspond à rien
+  et **l'animation est purement et simplement abandonnée** — sans erreur, sans
+  avertissement. C'est ce qui avait rendu muets le bandeau de logos, le zoom
+  du héros, le halo des points lumineux et l'apparition des titres : le nom
+  calculé était bien posé sur l'élément, mais `getAnimations()` renvoyait zéro.
+
+  Une `@keyframes` utilisée par deux modules est donc déclarée dans chacun.
+*/
+
+@keyframes monte {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ruban-sans-fin {
+  to {
+    transform: translateX(-50%);
+  }
+}

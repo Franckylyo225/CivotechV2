@@ -1,0 +1,1147 @@
+/* ==========================================================================
+   Civotech Group — système de design
+   Jetons issus des maquettes (canvas « Civotech Group — Maquettes site web »).
+   ========================================================================== */
+
+:root {
+  /* Pétrole. Le 500 est la couleur exacte du logo officiel (#1A6580) ;
+     600 et 700 en sont deux nuances plus sombres pour les fonds. */
+  --petrole-700: #124a5e;
+  --petrole-600: #155f79;
+  --petrole-500: #1a6580;
+
+  /* Sauge — accents et fonds uniquement, jamais en texte sur blanc.
+     400 et 300 sont les deux verts du logo officiel. */
+  --sauge-400: #95d1c5;
+  --sauge-300: #aadad0;
+  --sauge-200: #d3e9e1;
+
+  /* Neutres */
+  --encre: #0e1c22;
+  --gris-600: #55666c;
+  --gris-200: #e4e9eb;
+  --gris-50: #f5f7f8;
+  --blanc: #ffffff;
+
+  /* Couleur des boutons d'action. Variantes retenues dans les maquettes :
+     --petrole-500 (défaut), --petrole-700, #c2410c (orange sécurité). */
+  --cta: var(--petrole-500);
+
+  /* Mesures */
+  --conteneur: 1280px;
+  --gouttiere: 32px;
+  --rayon-carte: 16px;
+  --rayon-grand: 20px;
+  --rayon-bloc: 24px;
+
+  /*
+    Hauteur de l'en-tête au repos. Elle sert à deux choses : l'en-tête s'y
+    cale, et le diaporama d'accueil s'en sert pour remonter dessous. Les deux
+    valeurs doivent rester d'accord, sans quoi le titre passerait derrière le
+    menu. La compaction au défilement réduit l'en-tête sans toucher au jeton.
+  */
+  --entete-h: 78px;
+
+  /* Rythme vertical des sections */
+  --section-y: 112px;
+  --section-y-court: 96px;
+
+  --focus: 0 0 0 3px rgba(26, 110, 138, 0.35);
+}
+
+@media (max-width: 1080px) {
+  :root {
+    --entete-h: 73px;
+  }
+}
+
+/* Sous 360 px, le logo et le groupe langue + burger ne tiennent plus en
+   16 px de gouttière : on la resserre pour toute la page, par cohérence. */
+@media (max-width: 360px) {
+  :root {
+    --gouttiere: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --gouttiere: 16px;
+    --section-y: 72px;
+    --section-y-court: 64px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Décale les ancres sous l'en-tête collant. */
+  scroll-padding-top: 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  /*
+    Le gris de la maquette, et non du blanc : les cartes blanches, les blocs
+    arrondis et les photographies s'y détachent. Sur du blanc, une carte
+    blanche n'a plus de bord — c'est ce qui rendait la méthodologie illisible.
+  */
+  background: var(--gris-50);
+  color: var(--encre);
+  font-family:
+    var(--font-figtree),
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--petrole-500);
+}
+
+a:hover {
+  color: var(--petrole-700);
+}
+
+:focus-visible {
+  outline: 2px solid var(--petrole-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- Typographie ---------- */
+
+.display,
+h1,
+h2,
+h3,
+.h-card {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-variation-settings: 'wdth' 114;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  margin: 0;
+}
+
+.t-h1 {
+  font-variation-settings: 'wdth' 116;
+  font-size: clamp(38px, 5vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+/*
+  Titre du diaporama d'accueil.
+
+  La taille et la largeur de colonne se tiennent : à 76 px dans 720 px, le
+  titre tombait à 14 caractères par ligne sur grand écran et s'étalait sur
+  quatre lignes, soit 40 % de la hauteur du héros. Un titre d'affiche se lit
+  entre 20 et 30 caractères par ligne ; en dessous de 18 la phrase se défait en
+  fragments. La croissance est aussi plus lente — 4,2vw au lieu de 5,4 — parce
+  que la colonne, elle, ne grandit pas avec l'écran.
+*/
+.t-h1-hero {
+  font-variation-settings: 'wdth' 116;
+  /* Plafond à 60 px : à 64, la phrase la plus longue bascule sur une
+     quatrième ligne et le défaut réapparaît sur les très grands écrans. */
+  font-size: clamp(36px, 4.2vw, 60px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.t-h2 {
+  font-size: clamp(32px, 3.6vw, 50px);
+}
+
+.t-h2-large {
+  font-variation-settings: 'wdth' 116;
+  font-size: clamp(34px, 4.2vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.t-h3 {
+  font-variation-settings: 'wdth' 112;
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.t-card-title {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-variation-settings: 'wdth' 112;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.t-stat {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-variation-settings: 'wdth' 116;
+  font-weight: 800;
+  font-size: clamp(40px, 4.2vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--petrole-500);
+  text-transform: uppercase;
+}
+
+.eyebrow-sur-fonce {
+  color: var(--sauge-400);
+}
+
+.lead {
+  margin: 0;
+  font-size: 18px;
+  color: var(--gris-600);
+}
+
+.lead-sur-fonce {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--sauge-200);
+}
+
+.accent {
+  color: var(--sauge-400);
+}
+
+.accent-petrole {
+  color: var(--petrole-500);
+}
+
+/* ---------- Mise en page ---------- */
+
+.conteneur {
+  max-width: var(--conteneur);
+  margin: 0 auto;
+  padding-inline: var(--gouttiere);
+}
+
+/*
+  Les apparitions latérales (data-reveal gauche/droite) partent décalées de
+  quelques dizaines de pixels : sans ce rognage, une barre de défilement
+  horizontale apparaît le temps de l'animation. `clip` plutôt que `hidden` :
+  il ne crée pas de conteneur de défilement, donc rien ne gêne l'en-tête
+  collant ni les ancres.
+*/
+main {
+  overflow-x: clip;
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+.section-courte {
+  padding-block: var(--section-y-court);
+}
+
+/* Bande blanche : elle alterne avec le gris de la page. */
+.section-claire {
+  background: var(--blanc);
+}
+
+.section-fonce {
+  background: var(--petrole-700);
+  color: var(--blanc);
+}
+
+.section-sauge {
+  background: var(--sauge-200);
+}
+
+.pile {
+  display: flex;
+  flex-direction: column;
+}
+
+.grille-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 56px;
+  align-items: center;
+}
+
+.grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+/* ---------- Boutons et liens ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 15px 28px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.btn-primaire {
+  background: var(--cta);
+  color: var(--blanc);
+}
+
+.btn-primaire:hover {
+  background: var(--petrole-700);
+  color: var(--blanc);
+}
+
+.btn-blanc {
+  background: var(--blanc);
+  color: var(--petrole-700);
+}
+
+.btn-blanc:hover {
+  background: var(--sauge-200);
+  color: var(--petrole-700);
+}
+
+.btn-contour {
+  border: 1.5px solid var(--petrole-700);
+  color: var(--petrole-700);
+  font-weight: 600;
+  background: transparent;
+}
+
+.btn-contour:hover {
+  background: var(--petrole-700);
+  color: var(--blanc);
+}
+
+.btn-contour-clair {
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  color: var(--blanc);
+  font-weight: 600;
+  background: transparent;
+}
+
+.btn-contour-clair:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--blanc);
+}
+
+.btn-petit {
+  min-height: 44px;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.lien-souligne {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--petrole-700);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--sauge-400);
+}
+
+.lien-souligne:hover {
+  color: var(--encre);
+  border-bottom-color: var(--petrole-500);
+}
+
+.puce {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--sauge-200);
+  color: var(--petrole-700);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- Cartes ---------- */
+
+.carte {
+  background: var(--blanc);
+  border: 1px solid var(--gris-200);
+  border-radius: var(--rayon-carte);
+  padding: 28px;
+}
+
+.carte-pleine {
+  background: var(--blanc);
+  border-radius: var(--rayon-carte);
+  padding: 32px;
+}
+
+.carte-haut-accent {
+  border-top: 4px solid var(--petrole-500);
+}
+
+.carte-fantome {
+  border: 1.5px dashed var(--gris-600);
+  border-radius: var(--rayon-carte);
+  padding: 32px;
+  min-height: 180px;
+}
+
+/* ---------- Emplacements photo ---------- */
+
+.photo-slot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 18px;
+  border-radius: var(--rayon-grand);
+  background-color: var(--petrole-600);
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0 2px,
+    transparent 2px 16px
+  );
+  overflow: hidden;
+}
+
+.photo-slot-clair {
+  background-color: var(--sauge-200);
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(18, 74, 94, 0.06) 0 2px,
+    transparent 2px 16px
+  );
+}
+
+.photo-legende {
+  background: rgba(14, 28, 34, 0.72);
+  color: var(--blanc);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+/* ---------- Accessibilité ---------- */
+
+.saut-contenu {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--encre);
+  color: var(--blanc);
+  padding: 14px 20px;
+  border-radius: 0 0 12px 0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.saut-contenu:focus {
+  left: 0;
+  color: var(--blanc);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Effets de défilement
+   --------------------------------------------------------------------------
+   Toutes les règles de masquage sont préfixées par `html[data-js]` : sans
+   JavaScript, la page reste entièrement lisible. Le moteur qui pose
+   `data-vu` est src/components/ScrollEffects.tsx.
+   ========================================================================== */
+
+:root {
+  /* Courbe commune : départ franc, arrivée amortie. */
+  --sortie: cubic-bezier(0.22, 0.72, 0.21, 1);
+  --duree-reveal: 760ms;
+}
+
+/* ---------- Apparition d'un bloc ---------- */
+
+html[data-js] [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity var(--duree-reveal) var(--sortie),
+    transform var(--duree-reveal) var(--sortie);
+}
+
+html[data-js] [data-reveal='gauche'] {
+  transform: translate3d(-34px, 0, 0);
+}
+
+html[data-js] [data-reveal='droite'] {
+  transform: translate3d(34px, 0, 0);
+}
+
+html[data-js] [data-reveal='zoom'] {
+  transform: scale(0.965);
+}
+
+html[data-js] [data-reveal='flou'] {
+  transform: translateY(18px);
+  filter: blur(6px);
+  transition:
+    opacity var(--duree-reveal) var(--sortie),
+    transform var(--duree-reveal) var(--sortie),
+    filter var(--duree-reveal) var(--sortie);
+}
+
+html[data-js] [data-reveal][data-vu] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Décalages manuels, pour enchaîner deux blocs voisins. */
+html[data-js] [data-retard='1'] {
+  transition-delay: 90ms;
+}
+html[data-js] [data-retard='2'] {
+  transition-delay: 180ms;
+}
+html[data-js] [data-retard='3'] {
+  transition-delay: 270ms;
+}
+
+/* ---------- Apparition en cascade des enfants ---------- */
+
+html[data-js] [data-reveal-groupe] > * {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 680ms var(--sortie),
+    transform 680ms var(--sortie);
+}
+
+html[data-js] [data-reveal-groupe][data-vu] > * {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-js] [data-reveal-groupe] > *:nth-child(1) {
+  transition-delay: 0ms;
+}
+html[data-js] [data-reveal-groupe] > *:nth-child(2) {
+  transition-delay: 70ms;
+}
+html[data-js] [data-reveal-groupe] > *:nth-child(3) {
+  transition-delay: 140ms;
+}
+html[data-js] [data-reveal-groupe] > *:nth-child(4) {
+  transition-delay: 210ms;
+}
+html[data-js] [data-reveal-groupe] > *:nth-child(5) {
+  transition-delay: 280ms;
+}
+html[data-js] [data-reveal-groupe] > *:nth-child(6) {
+  transition-delay: 330ms;
+}
+html[data-js] [data-reveal-groupe] > *:nth-child(7) {
+  transition-delay: 380ms;
+}
+html[data-js] [data-reveal-groupe] > *:nth-child(8) {
+  transition-delay: 420ms;
+}
+html[data-js] [data-reveal-groupe] > *:nth-child(n + 9) {
+  transition-delay: 460ms;
+}
+
+/* ---------- Entrée de page (au-dessus de la ligne de flottaison) ---------- */
+
+@keyframes entree-montee {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes entree-cote {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+}
+
+html[data-js] .entree > * {
+  animation: entree-montee 820ms var(--sortie) both;
+}
+
+html[data-js] .entree > *:nth-child(1) {
+  animation-delay: 60ms;
+}
+html[data-js] .entree > *:nth-child(2) {
+  animation-delay: 150ms;
+}
+html[data-js] .entree > *:nth-child(3) {
+  animation-delay: 240ms;
+}
+html[data-js] .entree > *:nth-child(4) {
+  animation-delay: 330ms;
+}
+html[data-js] .entree > *:nth-child(n + 5) {
+  animation-delay: 400ms;
+}
+
+html[data-js] .entree-visuel {
+  animation: entree-cote 900ms var(--sortie) 220ms both;
+}
+
+@media (max-width: 760px) {
+  html[data-js] [data-reveal='gauche'] {
+    transform: translate3d(-20px, 0, 0);
+  }
+  html[data-js] [data-reveal='droite'] {
+    transform: translate3d(20px, 0, 0);
+  }
+}
+
+/* ---------- Parallaxe ---------- */
+
+/* Le moteur écrit un translate3d ; on lui garde une couche de composition. */
+[data-parallaxe] {
+  will-change: transform;
+}
+
+/* ---------- Bouton « haut de page » ---------- */
+
+.retour-haut {
+  position: fixed;
+  right: clamp(16px, 2.5vw, 28px);
+  bottom: clamp(16px, 2.5vw, 28px);
+  z-index: 40;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--petrole-700);
+  color: var(--blanc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(14, 28, 34, 0.26);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.9);
+  transition:
+    opacity 260ms ease,
+    transform 300ms var(--sortie),
+    visibility 260ms,
+    background-color 180ms ease;
+}
+
+html[data-defile-loin] .retour-haut {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.retour-haut:hover {
+  background: var(--encre);
+}
+
+/* ---------- Survol : cartes et emplacements photo ---------- */
+
+a.carte {
+  transition:
+    transform 260ms var(--sortie),
+    box-shadow 260ms var(--sortie),
+    border-color 260ms ease;
+}
+
+a.carte:hover {
+  transform: translateY(-5px);
+  border-color: var(--sauge-400);
+  box-shadow: 0 16px 34px rgba(14, 28, 34, 0.1);
+}
+
+/* ---------- Mouvement réduit ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-js] [data-reveal],
+  html[data-js] [data-reveal-groupe] > *,
+  html[data-js] .entree > *,
+  html[data-js] .entree-visuel {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+
+  a.carte:hover {
+    transform: none;
+  }
+
+  .retour-haut {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Bandeau signature défilant
+   --------------------------------------------------------------------------
+   Deux groupes identiques côte à côte ; la piste se déplace de la largeur
+   d'un groupe, soit la moitié d'elle-même, puis repart de zéro. Le raccord
+   retombe sur lui-même : le défilement paraît sans fin.
+   ========================================================================== */
+
+.ruban {
+  background: var(--blanc);
+  color: var(--petrole-700);
+  overflow: hidden;
+  padding: 44px 0;
+  /* Les deux bords s'estompent : le texte entre et sort du cadre sans coupure
+     franche, et le bandeau ne donne pas l'impression d'être tronqué. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+
+.ruban-piste {
+  display: flex;
+  /* Aucune gouttière ici : elle fausserait l'égalité entre un groupe et la
+     moitié de la piste, et le raccord sauterait à chaque tour. */
+  width: max-content;
+  animation: ruban-defile 34s linear infinite;
+}
+
+/* Le bandeau s'arrête sous le curseur, le temps de lire. */
+.ruban:hover .ruban-piste {
+  animation-play-state: paused;
+}
+
+.ruban-groupe {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  padding-right: 44px;
+  white-space: nowrap;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-variation-settings: 'wdth' 120;
+  font-weight: 800;
+  font-size: clamp(40px, 7vw, 104px);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.ruban-signature {
+  color: var(--petrole-500);
+}
+
+.ruban-puce {
+  flex: none;
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 999px;
+  background: var(--sauge-400);
+}
+
+@keyframes ruban-defile {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Le texte est plus petit sur mobile : à durée égale il paraîtrait traîner. */
+@media (max-width: 760px) {
+  .ruban {
+    padding: 32px 0;
+  }
+  .ruban-piste {
+    animation-duration: 18s;
+  }
+  .ruban-groupe {
+    gap: 28px;
+    padding-right: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruban-piste {
+    animation: none;
+  }
+}
+
+/* ---------- Mur de logos clients ---------- */
+
+.logo-client {
+  position: relative;
+  height: 108px;
+  border: 1px solid var(--gris-200);
+  border-radius: 12px;
+  background: var(--blanc);
+  /* La marge intérieure vaut pour les deux rendus : elle empêche un logo de
+     toucher le cadre, et le ramène à une taille comparable à ses voisins
+     quels que soient ses propres blancs tournants. Elle reste discrète en
+     hauteur, sans quoi les logos carrés paraissent minuscules à côté des
+     logos en bandeau. */
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.logo-client:hover {
+  border-color: var(--sauge-400);
+  box-shadow: 0 8px 20px rgba(14, 28, 34, 0.07);
+}
+
+/* next/image en mode `fill` se place sur le cadre : la marge intérieure est
+   reportée ici pour qu'elle s'applique aussi au visuel. */
+.logo-client img {
+  padding: inherit;
+}
+
+.logo-client-texte {
+  font-weight: 700;
+  color: var(--gris-600);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+/* ---------- Bloc d'appel à l'action sur photographie ---------- */
+
+/*
+  Le voile qui rend le texte lisible sur la photo. Dense à gauche, où vivent
+  le titre et le chapô ; il ne descend jamais sous 0,45 à droite, parce que le
+  bouton secondaire y est un simple contour blanc, sans aplat pour le porter.
+*/
+.cta-voile {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    rgba(8, 22, 29, 0.95) 0,
+    rgba(9, 26, 34, 0.9) 44%,
+    rgba(11, 34, 44, 0.66) 72%,
+    rgba(11, 34, 44, 0.48) 100%
+  );
+}
+
+/* Sous 860 px le bloc se replie : le texte occupe toute la largeur et passe
+   au-dessus des boutons. Le dégradé latéral n'a plus de sens. */
+@media (max-width: 860px) {
+  .cta-voile {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 22, 29, 0.92) 0,
+      rgba(9, 26, 34, 0.88) 55%,
+      rgba(11, 34, 44, 0.78) 100%
+    );
+  }
+}
+
+/* ---------- Étapes du bloc méthodologie ---------- */
+
+/*
+  Les quatre étapes s'allument l'une après l'autre, de gauche à droite. Seuls
+  les contenus bougent : les panneaux restent fixes, parce qu'ils sont séparés
+  par des filets d'un pixel que le moindre déplacement ferait clignoter.
+  Le retard part après l'arrivée de la grille, pour que la séquence se lise.
+*/
+/*
+  La grille ne fait pas son propre fondu : elle garde `data-reveal` pour
+  déclencher l'observation, mais la règle ci-dessous, plus précise que la règle
+  générique, la laisse pleinement visible. Mesuré, son fondu passait de 0,04 à
+  0,95 d'opacité pendant que la cascade jouait : les deux se multipliaient et
+  l'enchaînement des étapes devenait indiscernable d'un fondu global.
+*/
+html[data-js] .methode-etapes {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+html[data-js] .methode-contenu {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 600ms var(--sortie),
+    transform 600ms var(--sortie);
+}
+
+html[data-js] .methode-etapes[data-vu] .methode-contenu {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-js] .methode-etapes > *:nth-child(1) .methode-contenu {
+  transition-delay: 0ms;
+}
+html[data-js] .methode-etapes > *:nth-child(2) .methode-contenu {
+  transition-delay: 180ms;
+}
+html[data-js] .methode-etapes > *:nth-child(3) .methode-contenu {
+  transition-delay: 360ms;
+}
+html[data-js] .methode-etapes > *:nth-child(4) .methode-contenu {
+  transition-delay: 540ms;
+}
+html[data-js] .methode-etapes > *:nth-child(n + 5) .methode-contenu {
+  transition-delay: 700ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-js] .methode-contenu {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Refonte immersive de l'accueil — utilitaires partagés
+   --------------------------------------------------------------------------
+   Repris de la maquette `docs/maquette-home/`. Les couleurs n'y sont pas
+   redéfinies : les jetons du site correspondent déjà un pour un aux siens
+   (ink → --encre, deep → --petrole-700, teal → --petrole-500,
+   mint → --sauge-400, mint-light → --sauge-200, muted → --gris-600,
+   bg → --gris-50).
+   ========================================================================== */
+
+/* ==========================================================================
+   Vocabulaire de la maquette
+   --------------------------------------------------------------------------
+   Les quelques formes que toutes les pages partagent depuis la refonte :
+   pastilles d'action, blocs arrondis flottants, cartes qui se soulèvent et
+   panneaux de verre posés sur une photographie. Elles vivent ici, et non dans
+   un module, parce qu'elles servent l'accueil comme les pages secondaires.
+   ========================================================================== */
+
+/* ---------- Pastilles d'action ---------- */
+
+/*
+  Libellé à gauche, rond coloré à droite. La forme vient du héros de la
+  maquette ; elle remplace `.btn` partout où l'action est principale.
+*/
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 7px 7px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15.5px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  font-family: inherit;
+  transition:
+    transform 0.35s var(--sortie),
+    box-shadow 0.35s,
+    background 0.3s;
+}
+
+.pastille:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(14, 28, 34, 0.18);
+}
+
+.pastille-claire {
+  background: var(--blanc);
+  color: var(--encre);
+}
+
+.pastille-sombre {
+  background: var(--encre);
+  color: var(--blanc);
+}
+
+.pastille-petrole {
+  background: var(--petrole-700);
+  color: var(--blanc);
+}
+
+/* Le rond qui porte la flèche, au bout de la pastille. */
+.pastille-rond {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--sauge-400);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.pastille-sombre .pastille-rond,
+.pastille-petrole .pastille-rond {
+  background: var(--sauge-400);
+}
+
+/* Second niveau : un simple contour, sans aplat. */
+.pastille-creuse {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 22px;
+  min-height: 54px;
+  border-radius: 999px;
+  border: 1.5px solid var(--petrole-700);
+  color: var(--petrole-700);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.pastille-creuse:hover {
+  background: rgba(18, 74, 94, 0.08);
+}
+
+/* Sur fond sombre ou sur photographie. */
+.pastille-creuse-claire {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: var(--blanc);
+}
+
+.pastille-creuse-claire:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- Blocs arrondis ---------- */
+
+/*
+  La grande unité de mise en page de la maquette : un bloc de 28 px de rayon
+  qui flotte sur le gris de la page, à 12 px des bords de la fenêtre.
+*/
+.bloc-arrondi {
+  border-radius: 28px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.gouttiere-bloc {
+  padding: 0 12px;
+}
+
+/* ---------- Cartes ---------- */
+
+/*
+  Carte blanche qui se soulève au survol. À n'utiliser que sur le gris de
+  page : sur du blanc, ses bords disparaissent.
+*/
+.carte-souleve {
+  background: var(--blanc);
+  border-radius: 22px;
+  padding: 28px 24px 32px;
+  transition:
+    transform 0.45s var(--sortie),
+    box-shadow 0.45s;
+}
+
+.carte-souleve:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(14, 28, 34, 0.16);
+}
+
+/* ---------- Verre ---------- */
+
+/*
+  Panneau de verre posé sur une photographie. L'opacité du fond n'est pas un
+  réglage d'ambiance : mesurée sur les pixels composités, c'est elle qui tient
+  le texte au-dessus de 4,5:1 quand la photo est claire dessous.
+*/
+.verre-panneau {
+  background: rgba(14, 28, 34, 0.72);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  color: var(--blanc);
+}
+
+/* Variante claire, pour une pastille de navigation sur photographie. */
+.verre-pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  color: var(--blanc);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.verre-pastille:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pastille,
+  .carte-souleve {
+    transition: none;
+  }
+
+  .pastille:hover,
+  .carte-souleve:hover {
+    transform: none;
+  }
+}

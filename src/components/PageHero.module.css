@@ -1,0 +1,97 @@
+/*
+  Héros des pages secondaires.
+
+  Même grammaire que l'accueil — un bloc arrondi qui flotte à 12 px des bords,
+  une photographie en fond, un voile qui porte le texte — mais sans diaporama
+  ni points lumineux : ces pages ont un sujet, pas trois.
+
+  L'en-tête reste opaque et collant au-dessus : seul l'accueil le fait passer
+  en pastilles de verre.
+*/
+
+.cadre {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(340px, 38vw, 480px);
+  background: var(--encre);
+  color: var(--blanc);
+  margin-top: 12px;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.photo img {
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+/*
+  Le voile. Dense en bas à gauche, où vivent le fil d'Ariane, le titre et le
+  chapô ; il s'éclaircit vers le haut à droite pour laisser respirer la photo.
+  Les valeurs sont mesurées, pas choisies : le gris sauge du fil d'Ariane est
+  la couleur la plus claire posée sur cette image, et c'est elle qui décide.
+*/
+.voile {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      0deg,
+      rgba(8, 26, 34, 0.95) 0%,
+      rgba(8, 26, 34, 0.85) 42%,
+      rgba(8, 26, 34, 0.64) 74%,
+      rgba(8, 26, 34, 0.44) 100%
+    ),
+    linear-gradient(90deg, rgba(8, 26, 34, 0.72) 0%, rgba(8, 26, 34, 0.2) 76%);
+}
+
+.corps {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-block: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.titre {
+  margin: 0;
+  max-width: 920px;
+}
+
+.chapo {
+  margin: 0;
+  max-width: 680px;
+  font-size: 19px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Barre de liens rapides, en pastilles de verre. */
+.raccourcis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+@media (max-width: 960px) {
+  .cadre {
+    min-height: 320px;
+  }
+
+  .corps {
+    padding-block: 40px;
+  }
+
+  .chapo {
+    font-size: 17px;
+  }
+}

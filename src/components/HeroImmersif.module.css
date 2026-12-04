@@ -1,0 +1,650 @@
+/* Cadre extérieur : la carte du héros est encastrée de 12 px, pas pleine page. */
+.cadre {
+  padding: 12px;
+  /* Le héros remonte sous l'en-tête, qui le survole en pastilles de verre. */
+  margin-top: calc(-1 * var(--entete-h));
+}
+
+.scene {
+  position: relative;
+  height: min(calc(100vh - 24px), 940px);
+  min-height: 700px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--encre);
+  color: var(--blanc);
+  /*
+    Indispensable : c'est ce qui donne un sens à `100cqw` et `100cqh` dans la
+    taille des plans. Sans lui, les plans se dimensionnent sur la fenêtre et
+    les points lumineux se décalent des camions.
+  */
+  container-type: size;
+}
+
+/* ---------- Les plans photographiques ---------- */
+
+.plan {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.4s ease;
+}
+
+.plan[data-actif] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.zoom {
+  position: absolute;
+  inset: 0;
+}
+
+.zoom[data-anime] {
+  animation: zoom-lent 9s ease-out forwards;
+}
+
+.image {
+  object-fit: cover;
+}
+
+/*
+  Voile latéral : il assombrit la gauche, où vivent le titre et le chapô.
+
+  Il est posé sur le cadre et non sur le plan photographique. Le plan est plus
+  large que le cadre — c'est ce qui lui permet de le couvrir sans déformation —
+  si bien qu'un dégradé posé dessus commencerait hors champ : la partie dense
+  resterait invisible et le titre se retrouverait sur l'image claire.
+*/
+.voileLateral {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  /*
+    Plus dense que la maquette, et ce n'est pas un écart de confort : mesurés
+    sur les pixels composités, ses paliers (0,82 → 0,45 à 38 % → 0,05 à 68 %)
+    laissaient le titre à 1,8:1 et la ligne en sauge à 1,0:1 — invisible sur
+    une remorque au soleil. Les valeurs ci-dessous tiennent le même dégradé
+    de gauche à droite, assez longtemps pour porter le texte.
+  */
+  background: linear-gradient(
+    90deg,
+    rgba(8, 26, 34, 0.94) 0%,
+    rgba(8, 26, 34, 0.9) 34%,
+    rgba(8, 26, 34, 0.74) 54%,
+    rgba(8, 26, 34, 0.3) 78%,
+    rgba(8, 26, 34, 0.04) 100%
+  );
+}
+
+/*
+  Entre 961 et 1200 px la colonne de texte occupe presque toute la largeur du
+  cadre : le dégradé doit rester dense bien plus loin que sur un grand écran.
+*/
+@media (max-width: 1200px) and (min-width: 961px) {
+  .voileLateral {
+    background: linear-gradient(
+      90deg,
+      rgba(8, 26, 34, 0.95) 0%,
+      rgba(8, 26, 34, 0.92) 46%,
+      rgba(8, 26, 34, 0.85) 72%,
+      rgba(8, 26, 34, 0.44) 88%,
+      rgba(8, 26, 34, 0.06) 100%
+    );
+  }
+}
+
+/*
+  Sous 960 px le texte occupe toute la largeur : un dégradé latéral n'a plus
+  rien à assombrir. Il devient vertical, dense là où vivent le titre, le chapô
+  et les boutons.
+*/
+@media (max-width: 960px) {
+  .voileLateral {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 26, 34, 0.62) 0%,
+      rgba(8, 26, 34, 0.5) 16%,
+      rgba(8, 26, 34, 0.87) 34%,
+      rgba(8, 26, 34, 0.93) 62%,
+      rgba(8, 26, 34, 0.95) 100%
+    );
+  }
+}
+
+/* Voile bas : il porte les onglets et la barre de progression. */
+.voileBas {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(0deg, rgba(8, 26, 34, 0.75), rgba(8, 26, 34, 0));
+  pointer-events: none;
+}
+
+/* ---------- Points lumineux ---------- */
+
+.point {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.onde {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: rgba(149, 209, 197, 0.55);
+  animation: onde 1.9s ease-out infinite;
+}
+
+.pastille {
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--blanc);
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.16);
+  transition: background-color 300ms ease;
+}
+
+.pastille[data-vif] {
+  background: var(--sauge-400);
+}
+
+/* ---------- Carte du point lumineux ---------- */
+
+.cartePoint {
+  position: absolute;
+  top: 112px;
+  right: 32px;
+  width: 330px;
+  padding: 22px;
+  border-radius: 22px;
+  z-index: 4;
+  box-sizing: border-box;
+  /* Le verre seul ne suffit pas : posée sur un ciel clair, la carte devenait
+     illisible. On lui ajoute un fond encre qui garantit le contraste. */
+  background: rgba(14, 28, 34, 0.45);
+}
+
+.cartePointTete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sauge-400);
+  font-weight: 600;
+}
+
+.cartePointTitre {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  margin: 10px 0 8px;
+  animation: monte 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.cartePointTexte {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.cartePointIndice {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- Titre et actions ---------- */
+
+.contenu {
+  position: absolute;
+  left: 48px;
+  bottom: 132px;
+  max-width: 700px;
+  z-index: 3;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 16px 8px 10px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.badgePoint {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sauge-400);
+  box-shadow: 0 0 0 4px rgba(149, 209, 197, 0.25);
+  flex: none;
+}
+
+/* Les trois titres partagent une case : la hauteur ne saute pas d'une scène
+   à l'autre, et les boutons restent où ils sont. */
+.titres {
+  display: grid;
+  margin: 22px 0 0;
+}
+
+.titreBloc {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 700ms ease,
+    visibility 700ms;
+}
+
+.titreBloc[data-actif] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.titre {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+}
+
+.titreBloc[data-actif] .titre {
+  animation: monte 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.titreAccent {
+  color: var(--sauge-400);
+}
+
+.chapo {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 560px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.titreBloc[data-actif] .chapo {
+  animation: monte 0.9s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+  align-items: center;
+}
+
+.boutonClair,
+.boutonVerre {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15.5px;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.boutonClair {
+  padding: 7px 7px 7px 24px;
+  background: var(--blanc);
+  color: var(--encre);
+  border: 0;
+}
+
+.boutonClair:hover {
+  color: var(--encre);
+}
+
+.rond {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--sauge-400);
+  display: grid;
+  place-items: center;
+  color: var(--encre);
+  flex: none;
+}
+
+.boutonVerre {
+  padding: 7px 22px 7px 7px;
+  color: var(--blanc);
+}
+
+/* ---------- Carte « suivant » ---------- */
+
+.carteSuivante {
+  position: absolute;
+  right: 32px;
+  bottom: 132px;
+  width: 330px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 22px;
+  color: var(--blanc);
+  text-align: left;
+  cursor: pointer;
+  z-index: 3;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.vignetteSuivante {
+  width: 104px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+  flex: none;
+}
+
+.carteSuivanteTexte {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chiffre {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.chiffreLibelle {
+  font-size: 13px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.chiffreSuivant {
+  font-size: 12px;
+  color: var(--sauge-400);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* ---------- Pied : onglets, progression, molette ---------- */
+
+.pied {
+  position: absolute;
+  left: 48px;
+  right: 32px;
+  bottom: 34px;
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  z-index: 3;
+}
+
+.onglets {
+  display: flex;
+  gap: 18px;
+  flex: 1;
+  max-width: 760px;
+}
+
+.onglet {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--blanc);
+  font-family: inherit;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.ongletNom {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.6;
+  transition: opacity 300ms ease;
+}
+
+.onglet[data-actif] .ongletNom,
+.onglet:hover .ongletNom {
+  opacity: 1;
+}
+
+.rail {
+  display: block;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.jauge {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--sauge-400);
+  animation: remplit 7s linear forwards;
+}
+
+/* En pause, la barre reste où elle en est plutôt que de sauter au bout. */
+.jauge[data-fige] {
+  animation-play-state: paused;
+}
+
+.bascule {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  color: var(--blanc);
+  flex: none;
+}
+
+.indice {
+  margin: 0 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  white-space: nowrap;
+}
+
+.souris {
+  width: 24px;
+  height: 38px;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  padding-top: 7px;
+  box-sizing: border-box;
+  flex: none;
+}
+
+.molette {
+  width: 3px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--blanc);
+  animation: molette 1.6s ease-in-out infinite;
+}
+
+/* ---------- Sous 960 px ---------- */
+
+@media (max-width: 960px) {
+  .point,
+  .cartePoint,
+  .carteSuivante,
+  .indice {
+    display: none;
+  }
+
+  .scene {
+    min-height: 620px;
+  }
+
+  .contenu {
+    left: 20px;
+    right: 20px;
+    bottom: 124px;
+    max-width: none;
+  }
+
+  .titre {
+    font-size: 46px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pied {
+    left: 20px;
+    right: 20px;
+  }
+
+  .onglets {
+    gap: 10px;
+  }
+
+  .ongletNom {
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 520px) {
+  .titre {
+    font-size: 38px;
+  }
+
+  .chapo {
+    font-size: 16px;
+  }
+}
+
+/* ---------- Mouvement réduit ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom[data-anime],
+  .onde,
+  .molette,
+  .jauge,
+  .cartePointTitre,
+  .titreBloc[data-actif] .titre,
+  .titreBloc[data-actif] .chapo {
+    animation: none;
+  }
+
+  .plan,
+  .titreBloc {
+    transition: none;
+  }
+
+  .jauge {
+    width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Animations                                                        */
+/* ---------------------------------------------------------------- */
+
+/*
+  Les `@keyframes` sont déclarées ici, et non dans `globals.css`.
+
+  Un module CSS renomme localement les animations qu'il utilise :
+  `animation: monte` devient `animation: Accueil-module__xxx__monte`. Si la
+  règle `@keyframes` vit dans la feuille globale, ce nom ne correspond à rien
+  et **l'animation est purement et simplement abandonnée** — sans erreur, sans
+  avertissement. C'est ce qui avait rendu muets le bandeau de logos, le zoom
+  du héros, le halo des points lumineux et l'apparition des titres : le nom
+  calculé était bien posé sur l'élément, mais `getAnimations()` renvoyait zéro.
+
+  Une `@keyframes` utilisée par deux modules est donc déclarée dans chacun.
+*/
+
+@keyframes zoom-lent {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes monte {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes remplit {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes onde {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.7);
+    opacity: 0;
+  }
+}
+
+@keyframes molette {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}

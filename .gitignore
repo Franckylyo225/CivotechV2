@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+build/
+.env
+.env*.local
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# Sources de travail (maquettes, brief, logos des entités fournis par le client).
+# Le dépôt est public : ces fichiers restent en local.
+docs/

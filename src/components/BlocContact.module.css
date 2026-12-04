@@ -1,0 +1,64 @@
+/* Bloc d'appel à l'action : texte sur menthe clair, photographie à côté. */
+
+.bloc {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  background: var(--sauge-200);
+}
+
+.corps {
+  padding: 56px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.titre {
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+}
+
+/* « Parlons-en. » se coupait sur son trait d'union, au milieu du mot. La
+   locution passe à la ligne entière plutôt que de se rompre. */
+.titre > span {
+  white-space: nowrap;
+}
+
+.chapo {
+  font-size: 17px;
+  color: var(--petrole-700);
+  margin: 0 0 30px;
+}
+
+.boutons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.photo {
+  position: relative;
+  min-height: 380px;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+@media (max-width: 960px) {
+  .bloc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .corps {
+    padding: 40px 28px;
+  }
+
+  .photo {
+    min-height: 260px;
+  }
+}

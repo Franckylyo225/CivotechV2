@@ -1,0 +1,448 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  /* La hauteur au repos est celle du jeton : le diaporama d'accueil s'en sert
+     pour se glisser dessous au pixel près. */
+  min-height: var(--entete-h);
+  background: var(--blanc);
+  border-bottom: 1px solid var(--gris-200);
+  transition:
+    box-shadow 260ms ease,
+    border-color 260ms ease,
+    background-color 260ms ease;
+}
+
+/* Dès que la page a bougé, l'en-tête se détache et se resserre un peu. */
+:global(html[data-defile]) .header {
+  border-bottom-color: transparent;
+  box-shadow: 0 10px 30px rgba(14, 28, 34, 0.09);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  /* Complète le jeton : 2 × 14 px de marge, 1 px de filet, le reste ici. */
+  min-height: calc(var(--entete-h) - 29px);
+  padding-block: 14px;
+  transition: padding-block 260ms var(--sortie);
+}
+
+:global(html[data-defile]) .inner {
+  padding-block: 9px;
+}
+
+/* ---------- Posé sur le diaporama d'accueil ---------- */
+
+/*
+  Tant que la page n'a pas bougé, l'en-tête de l'accueil s'efface : fond
+  transparent, filet invisible, texte blanc. Au premier défilement,
+  `html[data-defile]` le ramène à son état normal et tout se recolore.
+*/
+:global(html:not([data-defile])) .surHero {
+  background: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+:global(html:not([data-defile])) .surHero .navLink {
+  color: var(--blanc);
+}
+
+:global(html:not([data-defile])) .surHero .navLink:hover {
+  color: var(--blanc);
+  border-bottom-color: rgba(255, 255, 255, 0.45);
+}
+
+:global(html:not([data-defile])) .surHero .navLinkActive {
+  color: var(--blanc);
+  border-bottom-color: var(--sauge-400);
+}
+
+:global(html:not([data-defile])) .surHero .lang {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+:global(html:not([data-defile])) .surHero .langItem {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+:global(html:not([data-defile])) .surHero .langItemActive {
+  background: var(--blanc);
+  color: var(--encre);
+}
+
+:global(html:not([data-defile])) .surHero .burger {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: transparent;
+  color: var(--blanc);
+}
+
+/* Le bouton d'action passe en blanc plein : c'est le seul aplat qui tienne
+   sur une photographie, quelle que soit la zone sur laquelle il tombe. */
+:global(html:not([data-defile])) .surHero .headerCta {
+  background: var(--blanc);
+  color: var(--petrole-700);
+}
+
+:global(html:not([data-defile])) .surHero .headerCta:hover {
+  background: var(--sauge-200);
+}
+
+/* Les deux logos sont superposés ; on montre celui qui tient sur le fond. */
+.logoDouble {
+  position: relative;
+  display: inline-flex;
+}
+
+.logoDouble > :last-child {
+  position: absolute;
+  inset: 0;
+}
+
+.logoDouble > * {
+  transition: opacity 260ms ease;
+}
+
+.logoDouble > :first-child {
+  opacity: 1;
+}
+
+.logoDouble > :last-child {
+  opacity: 0;
+}
+
+:global(html:not([data-defile])) .surHero .logoDouble > :first-child {
+  opacity: 0;
+}
+
+:global(html:not([data-defile])) .surHero .logoDouble > :last-child {
+  opacity: 1;
+}
+
+/* Avancement de la lecture, posé sur le bord bas de l'en-tête. */
+.progression {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--petrole-500), var(--sauge-400));
+  transform: scaleX(var(--progression, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .inner {
+    transition: none;
+  }
+}
+
+.brand {
+  text-decoration: none;
+  flex: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.navLink {
+  color: var(--encre);
+  text-decoration: none;
+  padding: 12px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.navLink:hover {
+  color: var(--petrole-700);
+  border-bottom-color: var(--gris-200);
+}
+
+.navLinkActive {
+  color: var(--petrole-700);
+  font-weight: 700;
+  border-bottom-color: var(--petrole-500);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+}
+
+.lang {
+  display: flex;
+  border: 1px solid var(--gris-200);
+  border-radius: 999px;
+  padding: 3px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.langItem {
+  border-radius: 999px;
+  padding: 7px 12px;
+  text-decoration: none;
+  color: var(--gris-600);
+}
+
+.langItemActive {
+  background: var(--encre);
+  color: var(--blanc);
+}
+
+.burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gris-200);
+  background: var(--blanc);
+  border-radius: 12px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--encre);
+  flex: none;
+}
+
+/*
+  Le menu complet ne tient plus en une ligne sous 1080 px : liens, bouton
+  d'action et sélecteur de langue passent dans le panneau, qui porte déjà le
+  lien « English version ». La barre se réduit au logo et au burger — et plus
+  rien n'a besoin d'être resserré au pixel sur les petits écrans : mesuré à
+  390 px, l'en-tête en pastilles de verre débordait de 14 px tant que la
+  pastille FR/EN restait dans la barre.
+*/
+@media (max-width: 1080px) {
+  .nav,
+  .headerCta,
+  .lang {
+    display: none;
+  }
+  .burger {
+    display: flex;
+  }
+}
+
+/* --- Panneau mobile --- */
+
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--petrole-700);
+  color: var(--blanc);
+  display: flex;
+  flex-direction: column;
+  padding: 16px var(--gouttiere) 32px;
+  overflow-y: auto;
+  animation: tiroir 280ms var(--sortie) both;
+}
+
+@keyframes tiroir {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes tiroirLien {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Les entrées du menu se posent l'une après l'autre. */
+.drawerNav .drawerLink {
+  animation: tiroirLien 420ms var(--sortie) both;
+}
+
+.drawerNav .drawerLink:nth-child(1) {
+  animation-delay: 60ms;
+}
+.drawerNav .drawerLink:nth-child(2) {
+  animation-delay: 105ms;
+}
+.drawerNav .drawerLink:nth-child(3) {
+  animation-delay: 150ms;
+}
+.drawerNav .drawerLink:nth-child(4) {
+  animation-delay: 195ms;
+}
+.drawerNav .drawerLink:nth-child(5) {
+  animation-delay: 240ms;
+}
+.drawerNav .drawerLink:nth-child(6) {
+  animation-delay: 285ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawerNav .drawerLink {
+    animation: none;
+  }
+}
+
+.drawerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.drawerClose {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--blanc);
+}
+
+.drawerNav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.drawerLink {
+  display: block;
+  padding: 16px 0;
+  color: var(--blanc);
+  text-decoration: none;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-variation-settings: 'wdth' 112;
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.drawerLinkActive {
+  color: var(--sauge-400);
+}
+
+.drawerFoot {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   Accueil : navigation flottante en pastilles de verre
+   --------------------------------------------------------------------------
+   D'après `docs/maquette-home/`. Tant que la page n'a pas défilé, l'en-tête
+   de l'accueil n'est plus une barre mais trois pastilles posées sur le héros.
+   Au premier défilement, `html[data-defile]` ramène la barre blanche : les
+   règles ci-dessous sont toutes sous `html:not([data-defile])`.
+   ========================================================================== */
+
+:global(html:not([data-defile])) .surHero .inner {
+  padding-block: 20px 6px;
+  gap: 12px;
+}
+
+:global(html:not([data-defile])) .surHero .brand {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-sizing: border-box;
+}
+
+:global(html:not([data-defile])) .surHero .nav {
+  align-items: center;
+  gap: 4px;
+  height: 52px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-sizing: border-box;
+}
+
+:global(html:not([data-defile])) .surHero .navLink {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border-bottom: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+:global(html:not([data-defile])) .surHero .navLink:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-bottom-color: transparent;
+}
+
+:global(html:not([data-defile])) .surHero .navLinkActive {
+  background: rgba(255, 255, 255, 0.16);
+  border-bottom-color: transparent;
+}
+
+:global(html:not([data-defile])) .surHero .lang {
+  height: 52px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-sizing: border-box;
+}
+
+:global(html:not([data-defile])) .surHero .langItem {
+  padding: 9px 13px;
+}
+
+:global(html:not([data-defile])) .surHero .langItemActive {
+  background: var(--blanc);
+  color: var(--encre);
+}
+
+:global(html:not([data-defile])) .surHero .headerCta {
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--blanc);
+  color: var(--encre);
+  font-size: 15px;
+}
+
+:global(html:not([data-defile])) .surHero .burger {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* La barre de progression n'a pas lieu d'être sur des pastilles flottantes. */
+:global(html:not([data-defile])) .surHero .progression {
+  opacity: 0;
+}
